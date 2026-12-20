@@ -32,25 +32,25 @@ final class TimeFormatter {
                 $now = JalaliConverter::tehranNow();
                 $j = JalaliConverter::currentJalali();
                 $date = JalaliConverter::formattedDate();
-                $month = JalaliConverter::monthNameFa($j["month"]) . " " . self::COLOR_MUTED . "(" . JalaliConverter::monthNameEn($j["month"]) . ")";
-                $day = JalaliConverter::dayNameFa((int) $now->format("N"));
+                $month = JalaliConverter::monthNameEn($j["month"]);
+                $day = JalaliConverter::dayNameEn((int) $now->format("N"));
 
                 $lines = [
-                        self::COLOR_TITLE . "§l⌛ ساعت رسمی ایران§r",
+                        self::COLOR_TITLE . "§l⌛ Official Iran Time§r",
                         "",
-                        self::COLOR_DATE . "📅 تاریخ: " . self::COLOR_VALUE . "§l" . $date . "§r",
-                        self::COLOR_DATE . "🗓 ماه: " . self::COLOR_VALUE . $month,
-                        self::COLOR_EXTRA . "📌 روز هفته: " . self::COLOR_VALUE . $day,
-                        self::COLOR_TIME . "⏰ ساعت: " . self::COLOR_VALUE . "§l" . $now->format("H:i:s") . "§r",
-                        self::COLOR_MUTED . "🌐 منطقه زمانی: §7" . self::timezoneLabel(),
+                        self::COLOR_DATE . "📅 Date: " . self::COLOR_VALUE . "§l" . $date . "§r",
+                        self::COLOR_DATE . "🗓 Month: " . self::COLOR_VALUE . $month,
+                        self::COLOR_EXTRA . "📌 Weekday: " . self::COLOR_VALUE . $day,
+                        self::COLOR_TIME . "⏰ Time: " . self::COLOR_VALUE . "§l" . $now->format("H:i:s") . "§r",
+                        self::COLOR_MUTED . "🌐 Timezone: §7" . self::timezoneLabel(),
                         "",
-                        self::COLOR_MUTED . "◈ §7ساخته شده توسط §d§lRohaM§r " . self::COLOR_MUTED . "◈",
+                        self::COLOR_MUTED . "◈ §7Crafted by §d§lRohaM§r " . self::COLOR_MUTED . "◈",
                 ];
 
                 return implode("\n", $lines);
         }
 
         public static function chatSummary(): string {
-                return "تاریخ: " . JalaliConverter::formattedDate() . " | ساعت: " . JalaliConverter::tehranNow()->format("H:i:s") . " (" . self::TIMEZONE . ")";
+                return "Date: " . JalaliConverter::formattedDate() . " | Time: " . JalaliConverter::tehranNow()->format("H:i:s") . " (" . self::TIMEZONE . ")";
         }
 }
