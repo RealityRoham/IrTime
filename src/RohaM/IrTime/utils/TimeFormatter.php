@@ -36,15 +36,15 @@ final class TimeFormatter {
                 $day = JalaliConverter::dayNameEn((int) $now->format("N"));
 
                 $lines = [
-                        self::COLOR_TITLE . "§l⌛ Official Iran Time§r",
+                        self::COLOR_TITLE . "§lOfficial Iran Time§r",
                         "",
-                        self::COLOR_DATE . "📅 Date: " . self::COLOR_VALUE . "§l" . $date . "§r",
-                        self::COLOR_DATE . "🗓 Month: " . self::COLOR_VALUE . $month,
-                        self::COLOR_EXTRA . "📌 Weekday: " . self::COLOR_VALUE . $day,
-                        self::COLOR_TIME . "⏰ Time: " . self::COLOR_VALUE . "§l" . $now->format("H:i:s") . "§r",
-                        self::COLOR_MUTED . "🌐 Timezone: §7" . self::timezoneLabel(),
+                        self::COLOR_DATE . "Date: " . self::COLOR_VALUE . "§l" . $date . "§r",
+                        self::COLOR_DATE . "Month: " . self::COLOR_VALUE . $month,
+                        self::COLOR_EXTRA . "Weekday: " . self::COLOR_VALUE . $day,
+                        self::COLOR_TIME . "Time: " . self::COLOR_VALUE . "§l" . $now->format("H:i:s") . "§r",
+                        self::COLOR_MUTED . "Timezone: §7" . self::timezoneLabel(),
                         "",
-                        self::COLOR_MUTED . "◈ §7Crafted by §d§lRohaM§r " . self::COLOR_MUTED . "◈",
+                        self::COLOR_MUTED . "Crafted by §d§lRohaM",
                 ];
 
                 return implode("\n", $lines);
