@@ -3,6 +3,7 @@ version: 1.0.0
 api: 5.0.0
 main: RohaM\IrTime\Loader
 author: RohaM
+softdepend: ["ScoreHud"]
 description: Show the exact Iran time and Jalali date inside a beautiful in-game form via /irtime
 website: https://github.com/RealityRoham/IrTime
 permissions:
