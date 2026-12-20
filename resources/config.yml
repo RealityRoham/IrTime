@@ -1,0 +1,18 @@
+# IrTime configuration
+# Made by RohaM (github.com/RealityRoham)
+
+time-sync:
+  # Sync the Minecraft in-game day/night clock with the real-world
+  # time of Iran. When enabled, sunrise, noon, sunset and night
+  # inside the game match the real clock in Asia/Tehran.
+  # 06:00 real time = dawn, 12:00 = noon, 18:00 = dusk, 00:00 = midnight.
+  enabled: true
+
+  # How often the world clock is re-synced with real time, in seconds.
+  # Lower values keep the world clock closer to real time.
+  interval-seconds: 5
+
+scorehud:
+  # How often the {ir.time} and {ir.date} scoreboard tags refresh,
+  # in seconds (only used when ScoreHud is installed).
+  update-period-seconds: 1
