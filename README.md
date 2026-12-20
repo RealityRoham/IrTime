@@ -1,84 +1,153 @@
-# IrTime
-
 <p align="center">
-  <img src="https://img.shields.io/badge/PocketMine--MP-API%205.0.0-6a4c93?style=for-the-badge&logo=minecraft&logoColor=white" alt="PocketMine API 5">
-  <img src="https://img.shields.io/badge/PHP-%3E%3D8.1-777bb3?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.1+">
-  <img src="https://img.shields.io/badge/سازنده-RohaM-ff69b4?style=for-the-badge" alt="Author: RohaM">
-  <img src="https://img.shields.io/badge/version-1.0.0-brightgreen?style=for-the-badge" alt="Version 1.0.0">
+  <img src="assets/banner.png" alt="IrTime banner" width="700">
 </p>
 
-پلاگین **IrTime** ساعت و تاریخ دقیق و لحظه‌ای ایران را با یک **فرم زیبا و رنگی** داخل بازی نشان می‌دهد؛ کاملاً بر پایه‌ی تقویم جلالی و منطقه‌ی زمانی `Asia/Tehran`.
+<h1 align="center">IrTime</h1>
 
-## ✨ امکانات
+<p align="center">
+  <strong>Exact Iran time & Jalali date — inside a beautiful in-game form.</strong><br>
+  A clean, optimized, zero-dependency PocketMine-MP 5 plugin by <a href="https://github.com/RealityRoham">RohaM</a>.
+</p>
 
-- 🕰 فرم گرافیکی اختصاصی برای دستور `/irtime`
-- 📅 تاریخ دقیق شمسی (مثلاً `1405/09/30`) همراه با نام ماه به فارسی و انگلیسی
-- 📌 نمایش روز هفته به فارسی (شنبه، یکشنبه، ...)
-- ⏰ ساعت لحظه‌ای ایران با دقت ثانیه
-- 🌐 نمایش خودکار اختلاف ساعت با UTC
-- ⟳ دکمه‌ی **بروزرسانی** داخل فرم برای دیدن زمان جدید بدون بستن فرم
-- 🎨 رنگ‌بندی و تزئینات کامل با کدهای رنگ ماینکرفت
-- ⚡ بهینه و سبک — بدون Task و بدون مصرف منابع اضافه
-- ♿ پشتیبانی کامل از کنسول (خروجی متنی) و همه‌ی بازیکن‌ها
-- 🔒 محاسبه‌ی تقویم بدون هیچ وابستگی خارجی
-
-## 📥 نصب
-
-1. فایل `IrTime.phar` یا پوشه‌ی پروژه را در پوشه‌ی `plugins/` سرور PocketMine-MP قرار دهید.
-2. سرور را ری‌استارت کنید.
-3. داخل بازی دستور `/irtime` را بزنید.
-
-## 🎮 دستورات
-
-| دستور | نام مستعار | توضیح |
-| --- | --- | --- |
-| `/irtime` | `/irt` · `/iran-time` · `/tehtime` | باز کردن فرم ساعت و تاریخ ایران |
-
-## 🔑 دسترسی
-
-| پرمیشن | پیش‌فرض | توضیح |
-| --- | --- | --- |
-| `irtime.use` | همه | اجازه استفاده از دستور `/irtime` |
-
-## 🧩 ساختار پروژه
-
-```
-IrTime/
-├── plugin.yml
-├── src/
-│   └── RohaM/
-│       └── IrTime/
-│           ├── Loader.php
-│           ├── command/
-│           │   └── IrTimeCommand.php
-│           ├── form/
-│           │   ├── IrTimeForm.php
-│           │   └── FormResponseListener.php
-│           └── utils/
-│               ├── JalaliConverter.php
-│               └── TimeFormatter.php
-```
-
-## 🖼 پیش‌نمایش فرم
-
-```
-╔═══════════════════════════╗
-   ⌛ ساعت رسمی ایران
-
-   📅 تاریخ: 1405/09/30
-   🗓 ماه: آذر (Azar)
-   📌 روز هفته: شنبه
-   ⏰ ساعت: 21:34:07
-   🌐 منطقه زمانی: Asia/Tehran (UTC+03:30)
-
-   ◈ ساخته شده توسط RohaM ◈
-╚═══════════════════════════╝
-```
-
-## 📃 لایسنس
-
-این پروژه تحت لایسنس [MIT](LICENSE) منتشر شده است.
+<p align="center">
+  <img src="https://img.shields.io/badge/PocketMine--MP-API%205.0.0-6a4c93?style=flat-square&logo=minecraft&logoColor=white" alt="PocketMine API 5">
+  <img src="https://img.shields.io/badge/PHP-%3E%3D8.1-777bb3?style=flat-square&logo=php&logoColor=white" alt="PHP 8.1+">
+  <img src="https://img.shields.io/badge/version-1.1.0-brightgreen?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/author-RohaM-ff69b4?style=flat-square" alt="Author">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License">
+</p>
 
 ---
 
-ساخته شده با ❤️ توسط **[RohaM](https://github.com/RealityRoham)**
+## Table of Contents
+
+- [Features](#-features)
+- [Installation](#-installation)
+- [Commands & Permissions](#-commands--permissions)
+- [Form Preview](#-form-preview)
+- [Configuration](#-configuration)
+- [ScoreHud Integration](#-scorehud-integration)
+- [For Developers (API)](#-for-developers-api)
+- [Documentation](#-documentation)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+## ✨ Features
+
+- 🕰 **`/irtime` form** — a rich, colored in-game form with a live refresh button
+- 📅 **Exact Jalali date** (e.g. `1405/09/30`) with month and weekday names
+- ⏰ **Exact Iran clock** with second precision (`Asia/Tehran`)
+- 🌙 **Real-time day/night sync** — Minecraft sunrise, noon, dusk and midnight follow the real Iran clock (toggleable in config)
+- 🏷 **ScoreHud tags** — `{ir.time}` and `{ir.date}` on any scoreboard when [ScoreHud](https://github.com/Ifera/ScoreHud) is installed
+- 🔌 **Public API** — other plugins can consume the date/time through `IrTimeAPI`
+- ⚡ **Optimized** — no busy loops, no external dependencies, calendar math verified against reference dates
+- 🎨 Zero-comment, PSR-friendly codebase
+
+## 📥 Installation
+
+1. Drop the plugin folder (or `IrTime.phar`) into your server's `plugins/` directory.
+2. Restart the server.
+3. Run `/irtime` in-game.
+
+## 🎮 Commands & Permissions
+
+| Command | Aliases | Description |
+| --- | --- | --- |
+| `/irtime` | `/irt`, `/iran-time`, `/tehtime` | Open the Iran time & Jalali date form |
+
+| Permission | Default | Description |
+| --- | --- | --- |
+| `irtime.use` | everyone | Use the `/irtime` command |
+
+## 🖼 Form Preview
+
+```
+┌─────────────────────────────────┐
+│   ⌛ Official Iran Time         │
+│                                 │
+│   📅 Date: 1405/09/30           │
+│   🗓 Month: Azar                │
+│   📌 Weekday: Sunday            │
+│   ⏰ Time: 21:34:07             │
+│   🌐 Timezone: Asia/Tehran      │
+│      (UTC+03:30)                │
+│                                 │
+│   ◈ Crafted by RohaM ◈          │
+│                                 │
+│   [ ⟳ Refresh ]  [ ✖ Close ]    │
+└─────────────────────────────────┘
+```
+
+## ⚙️ Configuration
+
+`resources/config.yml`:
+
+```yaml
+time-sync:
+  # Sync the Minecraft day/night clock with real Iran time.
+  enabled: true
+
+  # How often the world clock re-syncs with real time (seconds).
+  interval-seconds: 5
+
+scorehud:
+  # How often {ir.time} / {ir.date} tags refresh (seconds).
+  update-period-seconds: 1
+```
+
+When `time-sync.enabled` is `true`, the in-game clock is pinned to real Iran time — sunrise (06:00), noon, dusk (18:00) and midnight all match reality. Set it to `false` to keep vanilla Minecraft time.
+
+## 🏷 ScoreHud Integration
+
+With [ScoreHud v8](https://github.com/Ifera/ScoreHud) installed, add the tags anywhere in your `scorehud.yml` board lines:
+
+```yaml
+default-board:
+- "§bDate: §f{ir.date}"
+- "§aTime: §f{ir.time}"
+- "§dOnline: {scorehud.online}"
+```
+
+Full guide: [docs/ScoreHud-Integration.md](docs/ScoreHud-Integration.md)
+
+## 🔌 For Developers (API)
+
+Any PocketMine plugin can use IrTime without touching its internals:
+
+```php
+use RohaM\IrTime\api\IrTimeAPI;
+
+$date  = IrTimeAPI::getDate();        // 1405/09/30
+$time  = IrTimeAPI::getTime();        // 21:34:07
+$both  = IrTimeAPI::getDateTime();    // 1405/09/30 - 21:34:07
+$year  = IrTimeAPI::getJalaliYear();  // 1405
+$month = IrTimeAPI::getMonthNameFa(9);// آذر
+$ticks = IrTimeAPI::getGameTicksForRealTime(); // Minecraft ticks for current real time
+```
+
+Full reference: [docs/API-Reference.md](docs/API-Reference.md)
+
+## 📚 Documentation
+
+| Document | Description |
+| --- | --- |
+| [Getting Started](docs/Getting-Started.md) | Install, run and verify the plugin |
+| [Configuration](docs/Configuration.md) | Every config key explained |
+| [API Reference](docs/API-Reference.md) | Complete `IrTimeAPI` reference |
+| [ScoreHud Integration](docs/ScoreHud-Integration.md) | Scoreboard tags setup |
+
+Every document is also available in **Persian** (`*.fa.md`).
+
+## 🤝 Contributing
+
+Contributions are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a bug? Open an [issue](https://github.com/RealityRoham/IrTime/issues).
+
+## 📃 License
+
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 RohaM.
+
+---
+
+<p align="center">
+  <sub>Crafted with ❤️ by <a href="https://github.com/RealityRoham">RohaM</a></sub>
+</p>
