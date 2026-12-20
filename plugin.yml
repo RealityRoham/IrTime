@@ -1,5 +1,5 @@
 name: IrTime
-version: 1.0.0
+version: 1.1.0
 api: 5.0.0
 main: RohaM\IrTime\Loader
 author: RohaM
