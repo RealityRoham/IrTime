@@ -1,0 +1,6 @@
+.idea/
+.vscode/
+*.phar
+vendor/
+composer.lock
+.DS_Store

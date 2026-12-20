@@ -1,0 +1,11 @@
+name: IrTime
+version: 1.0.0
+api: 5.0.0
+main: RohaM\IrTime\Loader
+author: RohaM
+description: نمایش ساعت و تاریخ دقیق ایران با فرم زیبا از طریق دستور /irtime
+website: https://github.com/RealityRoham/IrTime
+permissions:
+  irtime.use:
+    default: true
+    description: اجازه استفاده از دستور /irtime
