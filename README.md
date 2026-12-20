@@ -21,35 +21,35 @@
 
 ## Table of Contents
 
-- [Features](#-features)
-- [Installation](#-installation)
-- [Commands & Permissions](#-commands--permissions)
-- [Form Preview](#-form-preview)
-- [Configuration](#-configuration)
-- [ScoreHud Integration](#-scorehud-integration)
-- [For Developers (API)](#-for-developers-api)
-- [Documentation](#-documentation)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [Features](#features)
+- [Installation](#installation)
+- [Commands & Permissions](#commands--permissions)
+- [Form Preview](#form-preview)
+- [Configuration](#configuration)
+- [ScoreHud Integration](#scorehud-integration)
+- [For Developers (API)](#for-developers-api)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
 
-## ✨ Features
+## Features
 
-- 🕰 **`/irtime` form** — a rich, colored in-game form with a live refresh button
-- 📅 **Exact Jalali date** (e.g. `1405/09/30`) with month and weekday names
-- ⏰ **Exact Iran clock** with second precision (`Asia/Tehran`)
-- 🌙 **Real-time day/night sync** — Minecraft sunrise, noon, dusk and midnight follow the real Iran clock (toggleable in config)
-- 🏷 **ScoreHud tags** — `{ir.time}` and `{ir.date}` on any scoreboard when [ScoreHud](https://github.com/Ifera/ScoreHud) is installed
-- 🔌 **Public API** — other plugins can consume the date/time through `IrTimeAPI`
-- ⚡ **Optimized** — no busy loops, no external dependencies, calendar math verified against reference dates
-- 🎨 Zero-comment, PSR-friendly codebase
+- **`/irtime` form** — a rich, colored in-game form with a live refresh button
+- **Exact Jalali date** (e.g. `1405/09/30`) with month and weekday names
+- **Exact Iran clock** with second precision (`Asia/Tehran`)
+- **Real-time day/night sync** — Minecraft sunrise, noon, dusk and midnight follow the real Iran clock (toggleable in config)
+- **ScoreHud tags** — `{ir.time}` and `{ir.date}` on any scoreboard when [ScoreHud](https://github.com/Ifera/ScoreHud) is installed
+- **Public API** — other plugins can consume the date/time through `IrTimeAPI`
+- **Optimized** — no busy loops, no external dependencies, calendar math verified against reference dates
+- Zero-comment, PSR-friendly codebase
 
-## 📥 Installation
+## Installation
 
 1. Drop the plugin folder (or `IrTime.phar`) into your server's `plugins/` directory.
 2. Restart the server.
 3. Run `/irtime` in-game.
 
-## 🎮 Commands & Permissions
+## Commands & Permissions
 
 | Command | Aliases | Description |
 | --- | --- | --- |
@@ -59,26 +59,30 @@
 | --- | --- | --- |
 | `irtime.use` | everyone | Use the `/irtime` command |
 
-## 🖼 Form Preview
+## Form Preview
 
 ```
-┌─────────────────────────────────┐
-│   ⌛ Official Iran Time         │
-│                                 │
-│   📅 Date: 1405/09/30           │
-│   🗓 Month: Azar                │
-│   📌 Weekday: Sunday            │
-│   ⏰ Time: 21:34:07             │
-│   🌐 Timezone: Asia/Tehran      │
-│      (UTC+03:30)                │
-│                                 │
-│   ◈ Crafted by RohaM ◈          │
-│                                 │
-│   [ ⟳ Refresh ]  [ ✖ Close ]    │
-└─────────────────────────────────┘
++---------------------------------+
+|                                 |
+|       Official Iran Time        |
+|                                 |
+|   Date: 1405/09/30              |
+|   Month: Azar                   |
+|   Weekday: Sunday               |
+|   Time: 21:34:07                |
+|   Timezone: Asia/Tehran         |
+|      (UTC+03:30)                |
+|                                 |
+|        Crafted by RohaM         |
+|                                 |
+|   [ Refresh ]   [ Close ]       |
+|                                 |
++---------------------------------+
 ```
 
-## ⚙️ Configuration
+The form uses Minecraft color codes only — no emoji, no decorative symbols, so it renders identically on every Bedrock client and font pack.
+
+## Configuration
 
 `resources/config.yml`:
 
@@ -97,7 +101,7 @@ scorehud:
 
 When `time-sync.enabled` is `true`, the in-game clock is pinned to real Iran time — sunrise (06:00), noon, dusk (18:00) and midnight all match reality. Set it to `false` to keep vanilla Minecraft time.
 
-## 🏷 ScoreHud Integration
+## ScoreHud Integration
 
 With [ScoreHud v8](https://github.com/Ifera/ScoreHud) installed, add the tags anywhere in your `scorehud.yml` board lines:
 
@@ -110,7 +114,7 @@ default-board:
 
 Full guide: [docs/ScoreHud-Integration.md](docs/ScoreHud-Integration.md)
 
-## 🔌 For Developers (API)
+## For Developers (API)
 
 Any PocketMine plugin can use IrTime without touching its internals:
 
@@ -127,7 +131,7 @@ $ticks = IrTimeAPI::getGameTicksForRealTime(); // Minecraft ticks for current re
 
 Full reference: [docs/API-Reference.md](docs/API-Reference.md)
 
-## 📚 Documentation
+## Documentation
 
 | Document | Description |
 | --- | --- |
@@ -138,16 +142,16 @@ Full reference: [docs/API-Reference.md](docs/API-Reference.md)
 
 Every document is also available in **Persian** (`*.fa.md`).
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a bug? Open an [issue](https://github.com/RealityRoham/IrTime/issues).
 
-## 📃 License
+## License
 
 Released under the [MIT License](LICENSE) — Copyright (c) 2026 RohaM.
 
 ---
 
 <p align="center">
-  <sub>Crafted with ❤️ by <a href="https://github.com/RealityRoham">RohaM</a></sub>
+  <sub>Crafted by <a href="https://github.com/RealityRoham">RohaM</a></sub>
 </p>
