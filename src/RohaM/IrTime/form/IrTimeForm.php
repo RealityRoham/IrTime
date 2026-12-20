@@ -38,11 +38,11 @@ final class IrTimeForm {
         private static function payload(): string {
                 return json_encode([
                         "type" => "form",
-                        "title" => "§l§e🕰 IrTime §r§8» §bIran Time",
+                        "title" => "§l§eIrTime §r§8- §bIran Time",
                         "content" => TimeFormatter::formContent(),
                         "buttons" => [
-                                ["text" => "§l§a⟳ Refresh\n§r§7See the exact time again"],
-                                ["text" => "§l§c✖ Close\n§r§7Exit the form"],
+                                ["text" => "§l§aRefresh\n§r§7See the exact time again"],
+                                ["text" => "§l§cClose\n§r§7Exit the form"],
                         ],
                 ], JSON_UNESCAPED_UNICODE);
         }
